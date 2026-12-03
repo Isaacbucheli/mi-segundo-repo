@@ -1,0 +1,23 @@
+name: Build Docker image
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v7
+
+      - name: Docker Login
+        run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u isaax33 --password-stdin
+
+      - name: Build Docker image
+        run: docker build -t isaax33/mi-segunda-imagen:${{ github.run_id }} .
+
+      - name: Push Docker image
+        run: docker push isaax33/mi-segunda-imagen:${{ github.run_id }}
